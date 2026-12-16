@@ -2,10 +2,6 @@ const express = require("express");
 
 const app = express();
 
-app.use("/user", (req, res) => {
-  res.send("HAHAHAHAHAHAAAA");
-});
-
 // This will only handle DELETE call to /user
 app.delete("/user", (req, res) => {
   console.log("Delete Data from the database");
@@ -19,7 +15,8 @@ app.post("/user", (req, res) => {
 });
 
 // This will only handle GET call to /user
-app.get("/user", (req, res) => {
+app.get("/user/:userId/:name/:password", (req, res) => {
+  console.log(req.params);
   res.send({ firstName: "Kumar", lastName: "Abhishek" });
 });
 

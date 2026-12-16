@@ -26,3 +26,5 @@
 - next()
 - next function and error along with res.send()
 - app.use("/route", rH, [rH2, rH3], rH4, rH5);
+- What is a Middleware
+- How express JS basically handles request behind the scenes

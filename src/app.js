@@ -1,31 +1,32 @@
 const express = require("express");
-
+const connectDB = require("./config/database");
 const app = express();
+const User = require("./models/user");
 
-app.use("/", (err, req, res, next) => {
-  if (err) {
-    // Log your errors
-    res.status(500).send("Somwthing went wrong");
-  }
-});
+app.post("/signup", async (req, res) => {
+  // Creating a new instance of the User Model
+  const user = new User({
+    firstName: "Virat",
+    lastName: "Kohli",
+    emailId: "virat.kohli@gmail.com",
+    password: "password@777",
+  });
 
-app.get("/getUserData", (req, res) => {
-  // Logic of DB call and get user data
   try {
-    throw new Error("Error");
-    res.send("User Data Sent");
+    await user.save();
+    res.send("User Added successfully!");
   } catch (err) {
-    res.status(500).send("Somwthing went wrong, Contact Support Team");
+    res.status(400).send("Error saving the user: " + err.message);
   }
 });
 
-app.use("/", (err, req, res, next) => {
-  if (err) {
-    // Log your errors
-    res.status(500).send("Somwthing went wrong");
-  }
-});
-
-app.listen(7777, () => {
-  console.log("Server running successfully on port 7777...");
-});
+connectDB()
+  .then(() => {
+    console.log("Database connection established");
+    app.listen(7777, () => {
+      console.log("Server running successfully on port 7777...");
+    });
+  })
+  .catch((err) => {
+    console.log("Database connection cannot be established");
+  });

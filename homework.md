@@ -32,3 +32,12 @@
 - Write a dummy auth middleware for admin
 - Write a dummy auth middleware for all user routes expcept /user/login
 - Error Handling using a app.use("/", (err, req, res, next) => {});
+
+- Create a free cluster on MongoDB official website (Mongo Atlas)
+- Install mongoose library
+- Connect your application to the Database "Connection-url/devTinder"
+- Call the connectDB function and connect to the Database before starting your application on port 7777
+- Create a userSchema & userModel
+- Create a POST /signup API to add data to database
+- Push some documents using API call from postman
+- Error Handling using try, catch

@@ -2,28 +2,33 @@ const express = require("express");
 
 const app = express();
 
-// This will only handle DELETE call to /user
-app.delete("/user", (req, res) => {
-  console.log("Delete Data from the database");
-  res.send("Data successfully deleted to the database!");
-});
-
-// This will only handle POST call to /user
-app.post("/user", (req, res) => {
-  console.log("Save Data to the database");
-  res.send("Data successfully saved to the database!");
-});
-
-// This will only handle GET call to /user
-app.get("/user/:userId/:name/:password", (req, res) => {
-  console.log(req.params);
-  res.send({ firstName: "Kumar", lastName: "Abhishek" });
-});
-
-// this will match all the HTTP method API calls to /test
-app.use("/test", (req, res) => {
-  res.send("Namaste from the server");
-});
+app.use(
+  "/user",
+  (req, res, next) => {
+    // Route Handler
+    console.log("Handling the route user!!");
+    next();
+    // res.send("Response!!!");
+  },
+  (req, res, next) => {
+    // route handler 2
+    console.log("Handling the route user 2!!");
+    // res.send("2nd Response!!");
+    next();
+  },
+  (req, res, next) => {
+    // route handler 3
+    console.log("Handling the route user 3!!");
+    // res.send("3rd Response!!");
+    next();
+  },
+  (req, res, next) => {
+    // route handler 4
+    console.log("Handling the route user 4!!");
+    res.send("4th Response!!");
+    // next();
+  },
+);
 
 app.listen(7777, () => {
   console.log("Server running successfully on port 7777...");

@@ -2,7 +2,7 @@ const express = require("express");
 
 const app = express();
 
-app.use(
+app.get(
   "/user",
   (req, res, next) => {
     // Route Handler

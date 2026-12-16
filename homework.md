@@ -9,3 +9,7 @@
 - What are dependencies
 - What is the use of "-g" while npm install
 - Difference between caret and tilde (^ vs ~)
+
+- initialize git
+- .gitognore
+- Create a remote repo on github

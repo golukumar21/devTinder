@@ -1,26 +1,29 @@
 const express = require("express");
 
 const app = express();
-const { adminAuth, userAuth } = require("./middlewares/auth");
 
-// Handle Auth Middleware for all request GET, POST, PUT, PATCH, DELETE
-app.use("/admin", adminAuth);
-// app.use("/user", userAuth);
-
-app.post("/user/login", (req, res) => {
-  res.send("User logged in successfully!");
+app.use("/", (err, req, res, next) => {
+  if (err) {
+    // Log your errors
+    res.status(500).send("Somwthing went wrong");
+  }
 });
 
-app.get("/user", userAuth, (req, res) => {
-  res.send("User Data Sent");
+app.get("/getUserData", (req, res) => {
+  // Logic of DB call and get user data
+  try {
+    throw new Error("Error");
+    res.send("User Data Sent");
+  } catch (err) {
+    res.status(500).send("Somwthing went wrong, Contact Support Team");
+  }
 });
 
-app.get("/admin/getAllData", (req, res) => {
-  res.send("All Data Sent");
-});
-
-app.get("/admin/deleteUser", (req, res) => {
-  res.send("Deleted a User");
+app.use("/", (err, req, res, next) => {
+  if (err) {
+    // Log your errors
+    res.status(500).send("Somwthing went wrong");
+  }
 });
 
 app.listen(7777, () => {

@@ -64,3 +64,5 @@
 - Add timestamps to the userSchema
 - API level validation on Patch request & signup post api
 - Data Sanitizaing: Add API validation for each field
+- Install validator
+- Explore validator library functions and use validator functions for password, email, photoUrl

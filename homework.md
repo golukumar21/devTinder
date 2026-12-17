@@ -55,3 +55,10 @@
 - Explore the mongoose Documentation for Model methods
 - What are the options in Model.findOneAndUpdate, explore more about it
 - API - Update the user with email Id
+
+- Explore schema type options from the documentation
+- add required, unique, lowercase, min, minLength, trim
+- Add default
+- Create a custom validate function for gender
+- Improve the DB Schema - PUT all appropriate validations on each field in schema
+- Add timestamps to the userSchema

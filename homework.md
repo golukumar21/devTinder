@@ -73,3 +73,15 @@
 - Create a PasswordHas using bcrypt.has & save the user with encrypted password
 - Create login API
 - Compare passwords and throw errors if email or password is invalid
+
+- install cookie-parser
+- just send a dummy cookie to user
+- create GET /profile API and check if you get the cookie back
+- install jsonwebtokem
+- In login API, after email and password validation, create a JWT token and send it to the user inside cookies
+- read the cookies inside your profile API and find the logged in user
+- userAuth Middleware
+- Add the userAuth Middleware in profile API and a new sendCOnnectionRequest API
+- Set the expiry of JWT token and cookies to 7 days
+- Create userSchema method to getJWT()
+- Create userSchema method to comparepassword(passwordInputByUser)

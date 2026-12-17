@@ -3,15 +3,10 @@ const connectDB = require("./config/database");
 const app = express();
 const User = require("./models/user");
 
+app.use(express.json());
 app.post("/signup", async (req, res) => {
   // Creating a new instance of the User Model
-  const user = new User({
-    firstName: "Virat",
-    lastName: "Kohli",
-    emailId: "virat.kohli@gmail.com",
-    password: "password@777",
-  });
-
+  const user = new User(req.body);
   try {
     await user.save();
     res.send("User Added successfully!");

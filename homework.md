@@ -62,3 +62,5 @@
 - Create a custom validate function for gender
 - Improve the DB Schema - PUT all appropriate validations on each field in schema
 - Add timestamps to the userSchema
+- API level validation on Patch request & signup post api
+- Data Sanitizaing: Add API validation for each field

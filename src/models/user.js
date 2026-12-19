@@ -42,6 +42,10 @@ const userSchema = new mongoose.Schema(
     gender: {
       type: String,
       lowercase: true,
+      enum: {
+        values: ["male", "femals", "other"],
+        message: `{VALUE} is not a valid gender type`,
+      },
       validate(value) {
         if (!["male", "female", "others"].includes(value)) {
           throw new Error("Gender data is not valid");
@@ -67,6 +71,8 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+userSchema.index({ firstName: 1, lastName: 1 });
 
 // Only works with function, not arrow functions
 userSchema.methods.getJWT = async function () {

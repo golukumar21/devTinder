@@ -97,3 +97,15 @@
 - Create PATCH /profile/edit
 - Create PATCH /profile/password API => Forgot password API
 - Make sure you validate all data in every POST, PATCH APIs
+
+- Create Connection Request Schema
+- Send Connection Request API
+- Proper validation of data
+- Think about ALL corner cases
+- $or query $and query in mongoose - Read more about mongoDB queries: https://www.mongodb.com/docs/manual/reference/mql/query-predicates/
+- schema.pre("save") function
+
+- Read more about indexes in MongoDB
+- Why do we need index in DB?
+- What re the advantages and disadvantages or creating indexes?
+- Read this aeticle about compound index - https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/

@@ -109,3 +109,4 @@
 - Why do we need index in DB?
 - What re the advantages and disadvantages or creating indexes?
 - Read this aeticle about compound index - https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/
+- ALWAYS THINK ABOUT CORNER CASES

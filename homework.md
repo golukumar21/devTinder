@@ -110,3 +110,9 @@
 - What re the advantages and disadvantages or creating indexes?
 - Read this aeticle about compound index - https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/
 - ALWAYS THINK ABOUT CORNER CASES
+
+- Write code with proper validations for POST /request/review/:status/:requestId
+- Thought process - POST vs GET
+- Read about ref and populate https://mongoosejs.com/docs/populate.html
+- Create a GET /user/requests/received with all the checks
+- Create a GET /user/connections

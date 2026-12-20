@@ -47,9 +47,13 @@ authRouter.post("/login", async (req, res) => {
       const isPasswordValid = await user.validatePassword(password);
       if (isPasswordValid) {
         const token = await user.getJWT();
-
+        console.log(token);
         res.cookie("token", token, {
-          expires: new Date(Date.now() + 8 * 360000),
+          maxAge: 8 * 60 * 60 * 1000,
+          httpOnly: true,
+          secure: false,
+          sameSite: "lax",
+          path: "/",
         });
         res.send("Login Successfull!!");
       } else {

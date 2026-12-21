@@ -55,7 +55,7 @@ authRouter.post("/login", async (req, res) => {
           sameSite: "lax",
           path: "/",
         });
-        res.send("Login Successfull!!");
+        res.send(user);
       } else {
         throw new Error("Invalid Credentials!");
       }

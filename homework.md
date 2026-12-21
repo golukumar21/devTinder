@@ -116,3 +116,13 @@
 - Read about ref and populate https://mongoosejs.com/docs/populate.html
 - Create a GET /user/requests/received with all the checks
 - Create a GET /user/connections
+
+- Logic for GET /feed API
+- Explore the $nin, $and #ne and other query operators
+
+NOES for pagination
+/feed?page=1&limit=10 => first 10 users 1-10 => .skip(0) & .limit(10)
+
+/feed?page=1&limit=10 => first 10 users 11-20 => .skip(10) & .limit(10)
+
+/feed?page=1&limit=10 => first 10 users 21-30 => .skip(20) & .limit(10)
